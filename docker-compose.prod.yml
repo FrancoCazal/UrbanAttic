@@ -2,7 +2,7 @@ services:
   postgres:
     image: postgres:16-alpine
     restart: unless-stopped
-    # Sized for a 1 GB VM (GCP e2-micro); the defaults assume more memory.
+    # Sized for a 1 GB VM (AWS Lightsail); the defaults assume more memory.
     command: postgres -c shared_buffers=64MB -c max_connections=30 -c work_mem=2MB
     environment:
       POSTGRES_DB: ${DB_NAME}

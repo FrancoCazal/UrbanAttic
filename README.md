@@ -144,7 +144,7 @@ sequenceDiagram
 
 | Technology | Purpose |
 |---|---|
-| GCP e2-micro VM | Backend host: [`docker-compose.prod.yml`](docker-compose.prod.yml) runs PostgreSQL, Redis, Gunicorn, a Celery worker and Caddy for TLS. The move from Railway is in [`deploy/DEPLOY.md`](deploy/DEPLOY.md) and not live yet |
+| AWS Lightsail (1 GB) | Backend host: [`docker-compose.prod.yml`](docker-compose.prod.yml) with [`deploy/compose.lightsail.yml`](deploy/compose.lightsail.yml) runs PostgreSQL, Redis, Gunicorn, a Celery worker and a Cloudflare Tunnel. The move from Railway is in [`deploy/DEPLOY.md`](deploy/DEPLOY.md) and not live yet |
 | Vercel | Frontend hosting + API proxy |
 | AWS S3 | Media file storage |
 | SendGrid | Transactional email delivery |
