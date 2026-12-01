@@ -3,6 +3,9 @@ from decouple import config, Csv
 
 DEBUG = False
 
+# No fallback: without SECRET_KEY, startup fails instead of using base.py's public dev key.
+SECRET_KEY = config('SECRET_KEY')
+
 ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='', cast=Csv())
 
 DATABASES = {

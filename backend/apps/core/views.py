@@ -33,6 +33,8 @@ def _check_redis():
 class HealthCheckView(APIView):
     permission_classes = (AllowAny,)
     authentication_classes = ()
+    # Uptime checks call it every few minutes; the anonymous throttle would answer 429.
+    throttle_classes = ()
 
     @extend_schema(
         tags=['Health'],
